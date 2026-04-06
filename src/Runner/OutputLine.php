@@ -9,4 +9,17 @@ namespace Manychois\Composery\Runner;
  */
 final class OutputLine
 {
+    /**
+     * Creates a new output line.
+     *
+     * @param string $content The text content of the line.
+     * @param OutputSource $source The stream this line originated from.
+     * @param float $timestamp The microtime when this line was captured.
+     */
+    public function __construct(
+        public readonly string $content,
+        public readonly OutputSource $source,
+        public readonly float $timestamp,
+    ) {
+    }
 }

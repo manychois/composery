@@ -150,6 +150,10 @@ tests/
     Runner/
       BinaryLocatorTest.php
       ComposerResultTest.php
+      NoSystemPathBinaryLocator.php   # test double: BinaryLocator without PATH lookup
+    Schema/
+      JsonParserTest.php
+      ...                             # parse / jsonSerialize round-trips for schema types
   Integration/
     ComposerRunnerTest.php            # Requires composer in PATH
 
@@ -323,12 +327,13 @@ final class ComposerEnvironment
 }
 ```
 
-- [ ] Implement `OutputSource`, `OutputLine`, `ComposerResult`
-- [ ] Implement `BinaryLocator` with full resolution chain
-- [ ] Implement `ComposerEnvironment`
-- [ ] Implement `ComposerRunner::stream()` — the central `proc_open()` generator
-- [ ] Unit test `BinaryLocator` resolution priority
-- [ ] Unit test `ComposerResult` accessors
+- [x] Implement `OutputSource`, `OutputLine`, `ComposerResult`
+- [x] Implement `BinaryLocator` with full resolution chain
+- [x] Implement `ComposerEnvironment`
+- [x] Implement `ComposerRunner::stream()` — the central `proc_open()` generator
+- [x] Unit test `BinaryLocator` resolution priority (`tests/Unit/Runner/BinaryLocatorTest.php`)
+- [x] Unit test `ComposerResult` accessors (`tests/Unit/Runner/ComposerResultTest.php`)
+- [x] Integration test `ComposerRunner` against a real Composer binary (`tests/Integration/ComposerRunnerTest.php`)
 
 ---
 
