@@ -1,7 +1,3 @@
 coverage/
-tests/cwd/*
-!tests/cwd/README.md
-tests/composer-home/*
-!tests/composer-home/README.md
 vendor/
 .phpunit.result.cache
