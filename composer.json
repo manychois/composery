@@ -1,6 +1,6 @@
 {
   "name": "manychois/composery",
-  "description": "A wrapper of Composer to easily invoke Composer commands programmatically",
+  "description": "A strongly-typed PHP library providing a low-level API equivalent to the Composer CLI",
   "type": "library",
   "license": "MIT",
   "keywords": [

@@ -1,3 +1,74 @@
+# PHP Coding Conventions
+
+Full reference: `documentation/internal/php-coding-standard.md`
+
+## File Structure
+
+```php
+<?php
+declare(strict_types=1);
+
+namespace Vendor\Project\Xxx;
+
+use Vendor\Project\Yyy\YyyInterface as IYyy;
+```
+
+## Naming
+
+- Interfaces: `XxxInterface`, aliased as `IXxx` via `use ... as IXxx;`
+- Methods/Properties: camelCase
+- Constants: UPPER_SNAKE_CASE
+
+## Import Rules
+
+- Remove unused imports
+- Alias interfaces with `Interface` suffix: `use FooInterface as IFoo;`
+- Global PHP constants: leading backslash (`\PHP_EOL`) instead of `use const`
+
+## Class Code Structure Order
+
+1. `extends` then `implements` (alphabetical)
+2. Constants, Properties, Constructor
+3. Methods organized into `#region implements IXxx` / `#endregion` blocks
+4. Methods outside regions placed first; then `#region` blocks in declaration order
+5. Within each region: static before instance, final before non-final, visibility order (public > protected > private), then alphabetical
+6. Property hooks implementing interface members go at the top of their region, before methods
+
+## DocBlocks
+
+- Required on all classes/interfaces and public/protected methods
+- Method descriptions: simple present tense verb ending with "s", ending with a period
+- One empty line between different annotation types (`@param` vs `@return`)
+- Single spaces between tag parts — no column-alignment padding
+- Use `@phpstan-` prefixed tags for precision types (e.g. `@phpstan-param callable(T,non-negative-int):bool $predicate`)
+- Plain types in `@param`/`@return` for readability; `@phpstan-param`/`@phpstan-return` for exactness
+
+## Override Attribute
+
+- Use `#[Override]` on all interface method implementations
+- `@inheritDoc` is optional alongside `#[Override]`; omit it or write a full replacement docblock
+
+## Region Comments
+
+```php
+#region implements ISequence
+
+#[Override]
+public function first(): mixed { }
+
+#endregion implements ISequence
+```
+
+## Quality Gates
+
+Run before completing any task:
+1. `composer phpcbf` — auto-fix style
+2. `composer phpcs` — verify PSR-12
+3. `composer phpstan` — type safety
+4. `composer test` — all tests pass
+
+---
+
 # Implementation Plan: PHP Composer Wrapper Library
 
 ## Overview
@@ -86,13 +157,13 @@ composer.json
 
 **Deliverables:** Runnable project with no implementation yet, all tooling configured.
 
-- [ ] `composer.json` — require `php: ^8.2`, dev-require PHPStan, PHP-CS-Fixer, PHPUnit
-- [ ] `phpstan.neon` — level max, strict rules, no baseline
-- [ ] `phpcs.xml` — PSR-12 base
-- [ ] `phpunit.xml` — unit and integration test suites separated
-- [ ] GitHub Actions CI — lint, static analysis, unit tests on push
-- [ ] Stub `ComposerInterface` with all method signatures (no bodies)
-- [ ] Stub `OptionsInterface`
+- [x] `composer.json` — require `php: >=8.5`, dev-require PHPStan, PHPCS, PHPUnit
+- [x] `phpstan.dist.neon` — level max, strict rules (via extension-installer), no baseline
+- [x] `phpcs.xml` — PSR-12 base with Slevomat rules
+- [x] `phpunit.xml` — unit and integration test suites separated
+- [x] GitHub Actions CI — lint, static analysis, unit tests on push
+- [x] Stub `ComposerInterface` with all method signatures (no bodies)
+- [x] Stub `OptionsInterface`
 
 ---
 
