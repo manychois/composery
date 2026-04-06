@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Manychois\Composery\Command\Options;
 
-use Manychois\Composery\Contract\OptionsInterface as IOption;
 use Override;
 
 /**
  * Options for the `composer validate` command.
  */
-final readonly class ValidateOptions implements IOption
+final class ValidateOptions extends AbstractGlobalOption
 {
-    #region implements IOption
+    public bool $noCheckAll = false;
+    public bool $noCheckLock = false;
+    public bool $strict = false;
+
+    #region extends AbstractGlobalOption
 
     /**
      * @inheritDoc
@@ -20,8 +23,20 @@ final readonly class ValidateOptions implements IOption
     #[Override]
     public function toArgs(): array
     {
-        return [];
+        $args = [];
+
+        if ($this->noCheckAll) {
+            $args[] = '--no-check-all';
+        }
+        if ($this->noCheckLock) {
+            $args[] = '--no-check-lock';
+        }
+        if ($this->strict) {
+            $args[] = '--strict';
+        }
+
+        return [...$args, ...parent::toArgs()];
     }
 
-    #endregion implements IOption
+    #endregion extends AbstractGlobalOption
 }

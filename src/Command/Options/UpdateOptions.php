@@ -4,15 +4,24 @@ declare(strict_types=1);
 
 namespace Manychois\Composery\Command\Options;
 
-use Manychois\Composery\Contract\OptionsInterface as IOption;
+use Manychois\Composery\Command\Enum\PreferMode;
 use Override;
 
 /**
  * Options for the `composer update` command.
  */
-final readonly class UpdateOptions implements IOption
+final class UpdateOptions extends AbstractGlobalOption
 {
-    #region implements IOption
+    public bool $noDev = false;
+    public bool $lock = false;
+    public bool $withDependencies = false;
+    public bool $withAllDependencies = false;
+    public bool $optimizeAutoloader = false;
+    public bool $ignorePlatformReqs = false;
+    public bool $dryRun = false;
+    public PreferMode $prefer = PreferMode::None;
+
+    #region extends AbstractGlobalOption
 
     /**
      * @inheritDoc
@@ -20,8 +29,35 @@ final readonly class UpdateOptions implements IOption
     #[Override]
     public function toArgs(): array
     {
-        return [];
+        $args = [];
+
+        if ($this->noDev) {
+            $args[] = '--no-dev';
+        }
+        if ($this->lock) {
+            $args[] = '--lock';
+        }
+        if ($this->withDependencies) {
+            $args[] = '--with-dependencies';
+        }
+        if ($this->withAllDependencies) {
+            $args[] = '--with-all-dependencies';
+        }
+        if ($this->optimizeAutoloader) {
+            $args[] = '--optimize-autoloader';
+        }
+        if ($this->ignorePlatformReqs) {
+            $args[] = '--ignore-platform-reqs';
+        }
+        if ($this->dryRun) {
+            $args[] = '--dry-run';
+        }
+        if ($this->prefer !== PreferMode::None) {
+            $args[] = $this->prefer->value;
+        }
+
+        return [...$args, ...parent::toArgs()];
     }
 
-    #endregion implements IOption
+    #endregion extends AbstractGlobalOption
 }

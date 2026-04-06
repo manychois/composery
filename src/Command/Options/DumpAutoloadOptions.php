@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace Manychois\Composery\Command\Options;
 
-use Manychois\Composery\Contract\OptionsInterface as IOption;
 use Override;
 
 /**
  * Options for the `composer dump-autoload` command.
  */
-final readonly class DumpAutoloadOptions implements IOption
+final class DumpAutoloadOptions extends AbstractGlobalOption
 {
-    #region implements IOption
+    public bool $noDev = false;
+    public bool $optimize = false;
+    public bool $classmapAuthoritative = false;
+
+    #region extends AbstractGlobalOption
 
     /**
      * @inheritDoc
@@ -20,8 +23,20 @@ final readonly class DumpAutoloadOptions implements IOption
     #[Override]
     public function toArgs(): array
     {
-        return [];
+        $args = [];
+
+        if ($this->noDev) {
+            $args[] = '--no-dev';
+        }
+        if ($this->optimize) {
+            $args[] = '--optimize';
+        }
+        if ($this->classmapAuthoritative) {
+            $args[] = '--classmap-authoritative';
+        }
+
+        return [...$args, ...parent::toArgs()];
     }
 
-    #endregion implements IOption
+    #endregion extends AbstractGlobalOption
 }

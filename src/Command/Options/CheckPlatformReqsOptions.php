@@ -4,15 +4,16 @@ declare(strict_types=1);
 
 namespace Manychois\Composery\Command\Options;
 
-use Manychois\Composery\Contract\OptionsInterface as IOption;
 use Override;
 
 /**
  * Options for the `composer check-platform-reqs` command.
  */
-final readonly class CheckPlatformReqsOptions implements IOption
+final class CheckPlatformReqsOptions extends AbstractGlobalOption
 {
-    #region implements IOption
+    public bool $noDev = false;
+
+    #region extends AbstractGlobalOption
 
     /**
      * @inheritDoc
@@ -20,8 +21,14 @@ final readonly class CheckPlatformReqsOptions implements IOption
     #[Override]
     public function toArgs(): array
     {
-        return [];
+        $args = [];
+
+        if ($this->noDev) {
+            $args[] = '--no-dev';
+        }
+
+        return [...$args, ...parent::toArgs()];
     }
 
-    #endregion implements IOption
+    #endregion extends AbstractGlobalOption
 }

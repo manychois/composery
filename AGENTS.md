@@ -111,6 +111,7 @@ src/
 
   Command/
     Options/
+      AbstractGlobalOption.php        # Global flags shared by all commands
       InstallOptions.php
       UpdateOptions.php
       RequireOptions.php
@@ -122,6 +123,7 @@ src/
       CheckPlatformReqsOptions.php
     Enum/
       PreferMode.php                  # Dist | Source | None
+      ListFormat.php                  # Text | Json
 
   Runner/
     ComposerRunner.php                # proc_open() execution, stream_select() loop
@@ -139,7 +141,12 @@ src/
 
 tests/
   Unit/
-    Command/Options/                  # toArgs() correctness per options class
+    Command/Options/
+      GlobalOptionTest.php            # Global flag coverage
+      InstallOptionsTest.php          # toArgs() correctness per options class
+      ...                             # One test class per options class
+    Contract/
+      OptionsInterfaceTest.php
     Runner/
       BinaryLocatorTest.php
       ComposerResultTest.php
@@ -171,9 +178,29 @@ composer.json
 
 **Deliverables:** All options classes fully implemented and statically verified.
 
-Each class is `final readonly` with a public constructor of named boolean/enum parameters and a `toArgs(): list<string>` method. No class has a `--no-interaction` flag — that is the runner's concern.
+Each command options class is `final`, extends `AbstractGlobalOption`, and overrides `toArgs()` to prepend command-specific flags before calling `parent::toArgs()`. No class has a `--no-interaction` flag — that is the runner's concern.
 
-### `PreferMode` enum
+### `AbstractGlobalOption`
+
+Abstract base class implementing `OptionsInterface`. Provides global flags available to all Composer commands:
+
+| Property | Flag | Notes |
+|---|---|---|
+| `help` | `--help` | (`-h`) |
+| `noCache` | `--no-cache` | |
+| `noPlugins` | `--no-plugins` | |
+| `noScripts` | `--no-scripts` | |
+| `profile` | `--profile` | |
+| `quiet` | `--quiet` | (`-q`) |
+| `verbose` | `--verbose` | (`-v`) |
+| `version` | `--version` | (`-V`) |
+| `workingDir` | `--working-dir=` | (`-d`), `?string`, quoted with escaped `"` and `\` |
+
+Global options excluded (handled elsewhere):
+- `--no-interaction` and `--no-ansi` — injected by the runner.
+- `--ansi` — conflicts with the runner's `--no-ansi` policy.
+
+### Enums
 
 ```php
 enum PreferMode: string
@@ -182,25 +209,31 @@ enum PreferMode: string
     case Source = '--prefer-source';
     case None   = '';
 }
+
+enum ListFormat: string
+{
+    case Text = 'text';
+    case Json = 'json';
+}
 ```
 
 ### Commands and their options
 
-| Class | Notable flags |
+| Class | Command-specific flags |
 |---|---|
-| `InstallOptions` | `noDev`, `noScripts`, `noAutoloader`, `noProgress`, `optimizeAutoloader`, `classmapAuthoritative`, `ignorePlatformReqs`, `dryRun`, `prefer` |
-| `UpdateOptions` | `noDev`, `noScripts`, `lock`, `withDependencies`, `withAllDependencies`, `optimizeAutoloader`, `ignorePlatformReqs`, `dryRun`, `prefer` |
-| `RequireOptions` | `dev`, `noUpdate`, `noScripts`, `updateWithDependencies`, `ignorePlatformReqs`, `dryRun`, `prefer` |
-| `RemoveOptions` | `dev`, `noUpdate`, `noScripts`, `ignorePlatformReqs`, `dryRun` |
-| `DumpAutoloadOptions` | `noDev`, `optimize`, `classmapAuthoritative`, `noScripts` |
+| `InstallOptions` | `noDev`, `noAutoloader`, `noProgress`, `optimizeAutoloader`, `classmapAuthoritative`, `ignorePlatformReqs`, `dryRun`, `prefer` |
+| `UpdateOptions` | `noDev`, `lock`, `withDependencies`, `withAllDependencies`, `optimizeAutoloader`, `ignorePlatformReqs`, `dryRun`, `prefer` |
+| `RequireOptions` | `dev`, `noUpdate`, `updateWithDependencies`, `ignorePlatformReqs`, `dryRun`, `prefer` |
+| `RemoveOptions` | `dev`, `noUpdate`, `ignorePlatformReqs`, `dryRun` |
+| `DumpAutoloadOptions` | `noDev`, `optimize`, `classmapAuthoritative` |
 | `ValidateOptions` | `noCheckAll`, `noCheckLock`, `strict` |
-| `ShowOptions` | `installedOnly`, `selfExclude`, `format (enum: Text\|Json)` |
-| `OutdatedOptions` | `direct`, `strict`, `minorOnly`, `format (enum: Text\|Json)` |
+| `ShowOptions` | `installedOnly`, `selfExclude`, `format` (`ListFormat`) |
+| `OutdatedOptions` | `direct`, `strict`, `minorOnly`, `format` (`ListFormat`) |
 | `CheckPlatformReqsOptions` | `noDev` |
 
-- [ ] Implement all options classes
-- [ ] Unit test every `toArgs()` — assert exact `list<string>` output for each flag combination
-- [ ] PHPStan passes at level max with no errors
+- [x] Implement all options classes
+- [x] Unit test every `toArgs()` — assert exact `list<string>` output for each flag combination
+- [x] PHPStan passes at level max with no errors
 
 ---
 
@@ -376,5 +409,5 @@ public function installStreaming(InstallOptions $options = new InstallOptions())
 | `non-empty-list` for required packages | PHPStan enforces non-empty at call site for `require`/`remove` |
 | Streaming mechanism | Generator with `ComposerResult` as return value via `getReturn()` |
 | Blocking implementation | Drains the same generator silently |
-| Flag sharing across options | Flat duplication — no traits, no base class |
+| Global options | `AbstractGlobalOption` base class; child calls `parent::toArgs()` |
 | PHPStan level | Max, from day one, no baseline |

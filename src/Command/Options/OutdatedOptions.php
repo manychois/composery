@@ -4,15 +4,20 @@ declare(strict_types=1);
 
 namespace Manychois\Composery\Command\Options;
 
-use Manychois\Composery\Contract\OptionsInterface as IOption;
+use Manychois\Composery\Command\Enum\ListFormat;
 use Override;
 
 /**
  * Options for the `composer outdated` command.
  */
-final readonly class OutdatedOptions implements IOption
+final class OutdatedOptions extends AbstractGlobalOption
 {
-    #region implements IOption
+    public bool $direct = false;
+    public bool $strict = false;
+    public bool $minorOnly = false;
+    public ListFormat $format = ListFormat::Text;
+
+    #region extends AbstractGlobalOption
 
     /**
      * @inheritDoc
@@ -20,8 +25,23 @@ final readonly class OutdatedOptions implements IOption
     #[Override]
     public function toArgs(): array
     {
-        return [];
+        $args = [];
+
+        if ($this->direct) {
+            $args[] = '--direct';
+        }
+        if ($this->strict) {
+            $args[] = '--strict';
+        }
+        if ($this->minorOnly) {
+            $args[] = '--minor-only';
+        }
+        if ($this->format !== ListFormat::Text) {
+            $args[] = '--format=' . $this->format->value;
+        }
+
+        return [...$args, ...parent::toArgs()];
     }
 
-    #endregion implements IOption
+    #endregion extends AbstractGlobalOption
 }
