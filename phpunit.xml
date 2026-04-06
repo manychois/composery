@@ -1,10 +1,11 @@
 <?xml version="1.0"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
-  bootstrap="vendor/autoload.php" colors="true" defaultTimeLimit="3" enforceTimeLimit="true">
+  bootstrap="vendor/autoload.php" colors="true" defaultTimeLimit="120" enforceTimeLimit="true">
   <testsuites>
     <testsuite name="general">
       <directory>tests</directory>
+      <exclude>tests/Integration/sample-project</exclude>
     </testsuite>
   </testsuites>
   <coverage>

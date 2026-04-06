@@ -7,6 +7,7 @@ namespace Manychois\Composery\Contract;
 use Generator;
 use Manychois\Composery\Command\Options\CheckPlatformReqsOptions;
 use Manychois\Composery\Command\Options\DumpAutoloadOptions;
+use Manychois\Composery\Command\Options\InitOptions;
 use Manychois\Composery\Command\Options\InstallOptions;
 use Manychois\Composery\Command\Options\OutdatedOptions;
 use Manychois\Composery\Command\Options\RemoveOptions;
@@ -26,6 +27,18 @@ use Manychois\Composery\Runner\OutputLine;
  */
 interface ComposerInterface
 {
+    /**
+     * Runs `composer init`.
+     */
+    public function init(InitOptions $options = new InitOptions()): ComposerResult;
+
+    /**
+     * Runs `composer init` with streaming output.
+     *
+     * @return Generator<int, OutputLine, null, ComposerResult>
+     */
+    public function initStreaming(InitOptions $options = new InitOptions()): Generator;
+
     /**
      * Runs `composer check-platform-reqs`.
      */

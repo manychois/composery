@@ -387,10 +387,10 @@ public function installStreaming(InstallOptions $options = new InstallOptions())
 }
 ```
 
-- [ ] Implement all blocking methods
-- [ ] Implement all streaming methods
-- [ ] Integration tests against real Composer binary (separate test suite, optional CI gate)
-- [ ] PHPStan level max — zero errors, zero suppressions
+- [x] Implement all blocking methods
+- [x] Implement all streaming methods
+- [x] Integration tests against real Composer binary (`tests/Integration/ComposerTest.php`)
+- [x] PHPStan level max — zero errors, zero suppressions
 
 ---
 
@@ -399,8 +399,6 @@ public function installStreaming(InstallOptions $options = new InstallOptions())
 - [ ] `README.md` — installation, quick-start, full API reference, streaming example
 - [ ] `CHANGELOG.md`
 - [ ] License file
-- [ ] Submit to Packagist
-- [ ] Tag `v0.1.0`
 
 ---
 
