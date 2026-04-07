@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Manychois\Composery\Command\Options;
+namespace Manychois\Composery\Command;
 
 use Manychois\Composery\Contract\OptionsInterface as IOption;
 use Override;

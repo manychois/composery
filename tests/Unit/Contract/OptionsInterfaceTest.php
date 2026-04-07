@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Contract;
 
-use Manychois\Composery\Command\Options\InstallOptions;
+use Manychois\Composery\Command\InstallOptions;
 use Manychois\Composery\Contract\OptionsInterface as IOption;
 use PHPUnit\Framework\TestCase;
 

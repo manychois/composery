@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Manychois\Composery\Environment;
+namespace Manychois\Composery;
 
 /**
  * Holds environment configuration for Composer process execution.
  */
-final class ComposerEnvironment
+final class Environment
 {
     /**
      * Creates a new environment configuration.

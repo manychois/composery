@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Manychois\Composery\Command\Enum;
+namespace Manychois\Composery\Command;
 
 /**
  * Output format for list-style Composer commands.

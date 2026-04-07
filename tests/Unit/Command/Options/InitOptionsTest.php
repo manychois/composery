@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Options\InitOptions;
+use Manychois\Composery\Command\InitOptions;
 use Manychois\Composery\Schema\Enum\MinimumStability;
 use PHPUnit\Framework\TestCase;
 

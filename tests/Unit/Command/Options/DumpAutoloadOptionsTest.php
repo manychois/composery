@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Options\DumpAutoloadOptions;
+use Manychois\Composery\Command\DumpAutoloadOptions;
 use PHPUnit\Framework\TestCase;
 
 final class DumpAutoloadOptionsTest extends TestCase

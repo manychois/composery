@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Enum\ListFormat;
-use Manychois\Composery\Command\Options\OutdatedOptions;
+use Manychois\Composery\Command\ListFormat;
+use Manychois\Composery\Command\OutdatedOptions;
 use PHPUnit\Framework\TestCase;
 
 final class OutdatedOptionsTest extends TestCase

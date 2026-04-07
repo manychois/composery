@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Manychois\Composery\Command\Options;
+namespace Manychois\Composery\Command;
 
-use Manychois\Composery\Command\Enum\PreferMode;
+use Manychois\Composery\Command\PreferMode;
 use Override;
 
 /**

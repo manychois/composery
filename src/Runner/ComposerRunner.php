@@ -6,7 +6,7 @@ namespace Manychois\Composery\Runner;
 
 use Generator;
 use Manychois\Composery\Contract\OptionsInterface as IOption;
-use Manychois\Composery\Environment\ComposerEnvironment;
+use Manychois\Composery\Environment;
 
 /**
  * Executes Composer commands via proc_open() and streams output line by line.
@@ -18,11 +18,11 @@ final class ComposerRunner
     /**
      * Creates a new runner with the given environment.
      *
-     * @param ComposerEnvironment $environment The environment configuration.
+     * @param Environment $environment The environment configuration.
      * @param ?BinaryLocator $locator The binary locator, or null to use the default.
      */
     public function __construct(
-        private readonly ComposerEnvironment $environment,
+        private readonly Environment $environment,
         ?BinaryLocator $locator = null,
     ) {
         $this->locator = $locator ?? new BinaryLocator();

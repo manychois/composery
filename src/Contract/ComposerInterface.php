@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace Manychois\Composery\Contract;
 
 use Generator;
-use Manychois\Composery\Command\Options\CheckPlatformReqsOptions;
-use Manychois\Composery\Command\Options\DumpAutoloadOptions;
-use Manychois\Composery\Command\Options\InitOptions;
-use Manychois\Composery\Command\Options\InstallOptions;
-use Manychois\Composery\Command\Options\OutdatedOptions;
-use Manychois\Composery\Command\Options\RemoveOptions;
-use Manychois\Composery\Command\Options\RequireOptions;
-use Manychois\Composery\Command\Options\ShowOptions;
-use Manychois\Composery\Command\Options\UpdateOptions;
-use Manychois\Composery\Command\Options\ValidateOptions;
+use Manychois\Composery\Command\CheckPlatformReqsOptions;
+use Manychois\Composery\Command\DumpAutoloadOptions;
+use Manychois\Composery\Command\InitOptions;
+use Manychois\Composery\Command\InstallOptions;
+use Manychois\Composery\Command\OutdatedOptions;
+use Manychois\Composery\Command\RemoveOptions;
+use Manychois\Composery\Command\RequireOptions;
+use Manychois\Composery\Command\ShowOptions;
+use Manychois\Composery\Command\UpdateOptions;
+use Manychois\Composery\Command\ValidateOptions;
 use Manychois\Composery\Runner\ComposerResult;
 use Manychois\Composery\Runner\OutputLine;
 

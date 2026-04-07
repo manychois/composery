@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\Composery\Runner;
 
-use Manychois\Composery\Environment\ComposerEnvironment;
+use Manychois\Composery\Environment;
 use Manychois\Composery\Exception\ComposerNotFoundException;
 
 /**
@@ -23,7 +23,7 @@ class BinaryLocator
      *
      * @throws ComposerNotFoundException If no Composer binary can be found.
      */
-    public function locate(ComposerEnvironment $environment): string
+    public function locate(Environment $environment): string
     {
         $path = $this->fromExplicitPath($environment)
             ?? $this->fromComposerHome($environment)
@@ -44,7 +44,7 @@ class BinaryLocator
     /**
      * Checks the explicit binary path from the environment.
      */
-    private function fromExplicitPath(ComposerEnvironment $environment): ?string
+    private function fromExplicitPath(Environment $environment): ?string
     {
         if ($environment->binaryPath !== null && \is_file($environment->binaryPath)) {
             return $environment->binaryPath;
@@ -56,7 +56,7 @@ class BinaryLocator
     /**
      * Checks COMPOSER_HOME for a composer binary.
      */
-    private function fromComposerHome(ComposerEnvironment $environment): ?string
+    private function fromComposerHome(Environment $environment): ?string
     {
         $composerHome = $environment->composerHome;
         $candidate = $composerHome . \DIRECTORY_SEPARATOR . 'composer';
@@ -91,7 +91,7 @@ class BinaryLocator
     /**
      * Checks for `composer.phar` in the working directory.
      */
-    private function fromWorkingDirectory(ComposerEnvironment $environment): ?string
+    private function fromWorkingDirectory(Environment $environment): ?string
     {
         $candidate = $environment->workingDir . \DIRECTORY_SEPARATOR . 'composer.phar';
 

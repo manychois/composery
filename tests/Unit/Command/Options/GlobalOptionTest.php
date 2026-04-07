@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Options\AbstractGlobalOption;
+use Manychois\Composery\Command\AbstractGlobalOption;
 use PHPUnit\Framework\TestCase;
 
 final class GlobalOptionTest extends TestCase

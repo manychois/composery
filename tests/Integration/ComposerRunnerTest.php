@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Integration;
 
-use Manychois\Composery\Command\Options\InstallOptions;
-use Manychois\Composery\Environment\ComposerEnvironment;
+use Manychois\Composery\Command\InstallOptions;
+use Manychois\Composery\Environment;
 use Manychois\Composery\Runner\ComposerRunner;
 use Manychois\Composery\Runner\OutputLine;
 use Manychois\Composery\Runner\OutputSource;
@@ -25,7 +25,7 @@ final class ComposerRunnerTest extends TestCase
 
     public function testVersionBlocking(): void
     {
-        $env = new ComposerEnvironment(
+        $env = new Environment(
             workingDir: \sys_get_temp_dir(),
             binaryPath: self::$binaryPath,
         );
@@ -47,7 +47,7 @@ final class ComposerRunnerTest extends TestCase
 
     public function testVersionStreaming(): void
     {
-        $env = new ComposerEnvironment(
+        $env = new Environment(
             workingDir: \sys_get_temp_dir(),
             binaryPath: self::$binaryPath,
         );

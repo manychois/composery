@@ -5,19 +5,19 @@ declare(strict_types=1);
 namespace Manychois\Composery;
 
 use Generator;
-use Manychois\Composery\Command\Options\CheckPlatformReqsOptions;
-use Manychois\Composery\Command\Options\DumpAutoloadOptions;
-use Manychois\Composery\Command\Options\InitOptions;
-use Manychois\Composery\Command\Options\InstallOptions;
-use Manychois\Composery\Command\Options\OutdatedOptions;
-use Manychois\Composery\Command\Options\RemoveOptions;
-use Manychois\Composery\Command\Options\RequireOptions;
-use Manychois\Composery\Command\Options\ShowOptions;
-use Manychois\Composery\Command\Options\UpdateOptions;
-use Manychois\Composery\Command\Options\ValidateOptions;
+use Manychois\Composery\Command\CheckPlatformReqsOptions;
+use Manychois\Composery\Command\DumpAutoloadOptions;
+use Manychois\Composery\Command\InitOptions;
+use Manychois\Composery\Command\InstallOptions;
+use Manychois\Composery\Command\OutdatedOptions;
+use Manychois\Composery\Command\RemoveOptions;
+use Manychois\Composery\Command\RequireOptions;
+use Manychois\Composery\Command\ShowOptions;
+use Manychois\Composery\Command\UpdateOptions;
+use Manychois\Composery\Command\ValidateOptions;
 use Manychois\Composery\Contract\ComposerInterface as IComposer;
 use Manychois\Composery\Contract\OptionsInterface as IOption;
-use Manychois\Composery\Environment\ComposerEnvironment;
+use Manychois\Composery\Environment;
 use Manychois\Composery\Runner\BinaryLocator;
 use Manychois\Composery\Runner\ComposerResult;
 use Manychois\Composery\Runner\ComposerRunner;
@@ -37,11 +37,11 @@ final class Composer implements IComposer
     /**
      * Creates a new Composer instance.
      *
-     * @param ComposerEnvironment $environment The environment configuration.
+     * @param Environment $environment The environment configuration.
      * @param ?BinaryLocator $locator The binary locator, or null to use the default.
      */
     public function __construct(
-        ComposerEnvironment $environment,
+        Environment $environment,
         ?BinaryLocator $locator = null,
     ) {
         $this->runner = new ComposerRunner($environment, $locator);
@@ -65,7 +65,7 @@ final class Composer implements IComposer
     #region implements IComposer
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function init(InitOptions $options = new InitOptions()): ComposerResult
@@ -74,7 +74,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */
@@ -85,7 +85,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function checkPlatformReqs(
@@ -95,7 +95,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */
@@ -107,7 +107,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function dumpAutoload(
@@ -117,7 +117,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */
@@ -129,7 +129,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function install(InstallOptions $options = new InstallOptions()): ComposerResult
@@ -138,7 +138,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */
@@ -149,7 +149,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function outdated(OutdatedOptions $options = new OutdatedOptions()): ComposerResult
@@ -158,7 +158,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */
@@ -169,7 +169,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @param non-empty-list<non-empty-string> $packages
      */
@@ -180,7 +180,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @param non-empty-list<non-empty-string> $packages
      *
@@ -193,7 +193,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @param non-empty-list<non-empty-string> $packages
      */
@@ -204,7 +204,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @param non-empty-list<non-empty-string> $packages
      *
@@ -217,7 +217,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function show(ShowOptions $options = new ShowOptions()): ComposerResult
@@ -226,7 +226,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */
@@ -237,7 +237,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @param list<non-empty-string> $packages
      */
@@ -248,7 +248,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @param list<non-empty-string> $packages
      *
@@ -261,7 +261,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      */
     #[Override]
     public function validate(ValidateOptions $options = new ValidateOptions()): ComposerResult
@@ -270,7 +270,7 @@ final class Composer implements IComposer
     }
 
     /**
-     * {@inheritDoc}
+     * @inheritDoc
      *
      * @return Generator<int, OutputLine, null, ComposerResult>
      */

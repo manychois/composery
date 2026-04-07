@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Options\ValidateOptions;
+use Manychois\Composery\Command\ValidateOptions;
 use PHPUnit\Framework\TestCase;
 
 final class ValidateOptionsTest extends TestCase

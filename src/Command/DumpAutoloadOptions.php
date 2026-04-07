@@ -2,16 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Manychois\Composery\Command\Options;
+namespace Manychois\Composery\Command;
 
 use Override;
 
 /**
- * Options for the `composer check-platform-reqs` command.
+ * Options for the `composer dump-autoload` command.
  */
-final class CheckPlatformReqsOptions extends AbstractGlobalOption
+final class DumpAutoloadOptions extends AbstractGlobalOption
 {
     public bool $noDev = false;
+    public bool $optimize = false;
+    public bool $classmapAuthoritative = false;
 
     #region extends AbstractGlobalOption
 
@@ -25,6 +27,12 @@ final class CheckPlatformReqsOptions extends AbstractGlobalOption
 
         if ($this->noDev) {
             $args[] = '--no-dev';
+        }
+        if ($this->optimize) {
+            $args[] = '--optimize';
+        }
+        if ($this->classmapAuthoritative) {
+            $args[] = '--classmap-authoritative';
         }
 
         return [...$args, ...parent::toArgs()];

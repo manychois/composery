@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Manychois\Composery\Command\Options;
+namespace Manychois\Composery\Command;
 
-use Manychois\Composery\Command\Enum\ListFormat;
+use Manychois\Composery\Command\ListFormat;
 use Override;
 
 /**

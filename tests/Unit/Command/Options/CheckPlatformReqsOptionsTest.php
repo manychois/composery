@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Options\CheckPlatformReqsOptions;
+use Manychois\Composery\Command\CheckPlatformReqsOptions;
 use PHPUnit\Framework\TestCase;
 
 final class CheckPlatformReqsOptionsTest extends TestCase

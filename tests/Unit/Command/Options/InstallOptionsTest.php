@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Manychois\ComposeryTests\Unit\Command\Options;
 
-use Manychois\Composery\Command\Enum\PreferMode;
-use Manychois\Composery\Command\Options\InstallOptions;
+use Manychois\Composery\Command\PreferMode;
+use Manychois\Composery\Command\InstallOptions;
 use PHPUnit\Framework\TestCase;
 
 final class InstallOptionsTest extends TestCase
