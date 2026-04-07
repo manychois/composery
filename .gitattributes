@@ -1,0 +1,14 @@
+# Files and directories listed here are excluded from Composer dist packages
+# (zip archives produced by `git archive` / Packagist / `composer archive`).
+# Only src/, composer.json, LICENSE, and README.md reach the end-user.
+
+/.github            export-ignore
+/AGENTS.md          export-ignore
+/coverage           export-ignore
+/docker-compose.yml export-ignore
+/Dockerfile         export-ignore
+/documentation      export-ignore
+/phpcs.xml          export-ignore
+/phpstan.dist.neon  export-ignore
+/phpunit.xml        export-ignore
+/tests              export-ignore

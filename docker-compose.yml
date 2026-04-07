@@ -1,0 +1,15 @@
+services:
+  unit-test:
+    build:
+      context: .
+    # src/, tests/, and phpunit.xml are mounted read-only so that edits on the
+    # host are visible immediately without rebuilding the image.
+    # Rebuild the image only when composer.json / composer.lock changes.
+    volumes:
+      - ./vendor:/app/vendor:ro
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+      - ./phpunit.xml:/app/phpunit.xml:ro
+    # Exit code propagates so CI can detect failures.
+    # Pass extra phpunit flags by overriding the command, e.g.:
+    #   docker compose run --rm unit-test vendor/bin/phpunit --testsuite unit --no-coverage --filter BinaryLocator
